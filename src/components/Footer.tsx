@@ -4,11 +4,12 @@ import { BrandLogo } from './BrandLogo';
 
 export function Footer() {
   return (
-    <footer className="bg-[#0B111A] text-slate-300">
-      <div className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12">
+    <footer className="bg-[#0A0E14] text-slate-300">
+      <div className="led-edge" aria-hidden="true" />
+      <div className="wrap pt-16 pb-[calc(3rem+env(safe-area-inset-bottom))] lg:pt-24">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-12 lg:gap-10">
           {/* Column 1: Brand & credentials */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 lg:col-span-4">
             <a href="#top" aria-label="Dania Advertising home">
               <BrandLogo inverted />
             </a>
@@ -17,7 +18,7 @@ export function Footer() {
               pan-India OOH execution. Based in {COMPANY_INFO.location} with{' '}
               {COMPANY_INFO.experienceYears} of industry leadership.
             </p>
-            <div className="mt-6 space-y-1 font-mono text-xs text-slate-400 tabular-nums">
+            <div className="mt-6 space-y-1 text-xs text-slate-400 tabular-nums">
               <p>GSTIN: {COMPANY_INFO.gstin}</p>
               <p>PAN: {COMPANY_INFO.pan}</p>
             </div>
@@ -60,7 +61,7 @@ export function Footer() {
           </div>
 
           {/* Column 4: Direct Contact */}
-          <div className="lg:col-span-3">
+          <div className="col-span-2 lg:col-span-3">
             <h3 className="font-display text-sm font-bold text-white">Contact Lucknow HQ</h3>
             <div className="mt-4 space-y-4 text-sm">
               {COMPANY_INFO.contacts.map((person) => (
@@ -68,7 +69,7 @@ export function Footer() {
                   <p className="font-semibold text-white">{person.name}</p>
                   <a
                     href={`tel:${person.phoneHref}`}
-                    className="block font-mono text-xs text-slate-400 tabular-nums hover:text-[#009FE3]"
+                    className="block text-xs text-slate-400 tabular-nums hover:text-[#009FE3]"
                   >
                     {person.phoneDisplay}
                   </a>

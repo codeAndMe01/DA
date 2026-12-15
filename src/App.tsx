@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -32,7 +33,8 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-[#0B111A]">
+    <MotionConfig reducedMotion="user">
+    <div className="min-h-screen bg-white text-[#0A0E14]">
       <ScrollProgressBar />
       <Navbar onOpenQuote={scrollToEnquiry} />
 
@@ -51,5 +53,6 @@ export default function App() {
       <Footer />
       <FloatingQuickActions onOpenQuote={scrollToEnquiry} />
     </div>
+    </MotionConfig>
   );
 }

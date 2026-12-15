@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 @theme {
-  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Archivo Variable", "Arial", sans-serif;
+  --font-sans: "Instrument Sans Variable", -apple-system, BlinkMacSystemFont, sans-serif;
 
-  --color-obsidian: #0B111A;
-  --color-slate-surface: #F4F6F8;
+  --color-obsidian: #0A0E14;
+  --color-night: #111823;
+  --color-slate-surface: #F3F4F6;
   --color-dania-cyan: #009FE3;
-  --color-dania-cyan-dark: #007DB5;
+  --color-dania-cyan-dark: #00719F;
   --color-dania-magenta: #E6007E;
 }
 
@@ -16,27 +16,142 @@
   html {
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    color: #0B111A;
-    background-color: #FFFFFF;
+    color: var(--color-obsidian);
+    background-color: #fff;
     -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
   }
 
+  /* Slightly widened lettering, like a fabricated signboard. */
   h1, h2, h3, h4, h5, h6 {
     font-family: var(--font-display);
+    font-stretch: 112%;
     text-wrap: balance;
+  }
+
+  p { text-wrap: pretty; }
+
+  section[id], div[id] { scroll-margin-top: 4rem; }
+
+  :focus-visible {
+    outline: 2px solid var(--color-dania-cyan);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .wrap { padding-inline: 2rem; }
+  }
+
+  .section { padding-block: 4.5rem; }
+  @media (min-width: 64rem) {
+    .section { padding-block: 8rem; }
+  }
+
+  .h2 {
+    font-family: var(--font-display);
+    font-size: clamp(1.9rem, 1.2rem + 2.6vw, 3.25rem);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.022em;
+  }
+
+  .lede {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #4b5563;
+    max-width: 30rem;
+  }
+
+  .section-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  @media (min-width: 64rem) {
+    .section-head {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 4rem;
+    }
+    .section-head .h2 { max-width: 44rem; }
+    .section-head .lede { max-width: 24rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    min-height: 3rem;
+    cursor: pointer;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border-radius: 9999px;
+    border: 1px solid transparent;
+    padding: 0.625rem 1.5rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    text-align: center;
+    transition: background-color .2s, border-color .2s, color .2s, transform .15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary { background: #0077ab; color: #fff; }
+  .btn-primary:hover { background: #005f8a; }
+  .btn-dark { background: var(--color-obsidian); color: #fff; }
+  .btn-dark:hover { background: #0077ab; }
+  .btn-light { background: #fff; color: var(--color-obsidian); }
+  .btn-light:hover { background: #dff3fc; }
+  .btn-ghost { border-color: rgb(255 255 255 / .3); background: rgb(255 255 255 / .06); color: #fff; backdrop-filter: blur(8px); }
+  .btn-ghost:hover { border-color: rgb(255 255 255 / .65); }
+  .btn-outline { border-color: #d1d5db; color: #374151; }
+  .btn-outline:hover { border-color: var(--color-obsidian); }
+
+  /* 16px text stops iOS from zooming in when a field is focused. */
+  .field {
+    margin-top: 0.5rem;
+    width: 100%;
+    border-radius: 0.75rem;
+    border: 1px solid #d1d5db;
+    background: #fff;
+    padding: 0.8rem 1rem;
+    font-size: 1rem;
+    color: var(--color-obsidian);
+  }
+  .field::placeholder { color: #9ca3af; }
+  .field:focus { border-color: #0077ab; outline: 3px solid rgb(0 159 227 / .2); outline-offset: 0; }
+
+  /* Edge-to-edge swipe row on phones; place inside .wrap. */
+  .swipe {
+    display: flex;
+    gap: 0.75rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    margin-inline: -1.25rem;
+    padding-inline: 1.25rem;
+    scroll-padding-inline: 1.25rem;
+    scrollbar-width: none;
+    overscroll-behavior-x: contain;
+  }
+  .swipe::-webkit-scrollbar { display: none; }
+  .swipe > * { scroll-snap-align: start; flex-shrink: 0; }
+
+  /* The LED edge: the brand's cyan-to-magenta sweep, used as a lit strip. */
+  .led-edge {
+    height: 2px;
+    background: linear-gradient(90deg, var(--color-dania-cyan), #7dd3fc 55%, var(--color-dania-magenta));
+    box-shadow: 0 0 18px 1px rgb(0 159 227 / .55);
   }
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -41,7 +41,7 @@ export function BrandLogo({ inverted = false, className = '' }: BrandLogoProps) 
       </svg>
       <span
         className={`font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0 ${
-          inverted ? 'text-white' : 'text-[#0B111A]'
+          inverted ? 'text-white' : 'text-[#0A0E14]'
         }`}
       >
         Dania Advertising

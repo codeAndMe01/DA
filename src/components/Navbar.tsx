@@ -53,44 +53,56 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
     return () => observers.forEach((obs) => obs.disconnect());
   }, []);
 
+  // Lock page scroll behind the mobile menu; Escape closes it.
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const previous = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => e.key === 'Escape' && setMobileMenuOpen(false);
+    const desktop = window.matchMedia('(min-width: 64rem)');
+    const onResize = () => desktop.matches && setMobileMenuOpen(false);
+    window.addEventListener('keydown', onKeyDown);
+    desktop.addEventListener('change', onResize);
+    return () => {
+      document.body.style.overflow = previous;
+      window.removeEventListener('keydown', onKeyDown);
+      desktop.removeEventListener('change', onResize);
+    };
+  }, [mobileMenuOpen]);
+
+  const solid = scrolled && !mobileMenuOpen;
+
   const handleLinkClick = () => {
+    document.body.style.overflow = '';
     setMobileMenuOpen(false);
   };
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-colors duration-200 ${
-        scrolled || mobileMenuOpen
-          ? 'bg-white/95 backdrop-blur-md border-b border-slate-200/90'
-          : 'bg-[#0B111A]/55 backdrop-blur-sm border-b border-white/10'
+      className={`fixed top-0 left-0 right-0 z-50 border-b transition-colors duration-300 ${
+        mobileMenuOpen
+          ? 'border-white/10 bg-[#0A0E14]'
+          : solid
+            ? 'border-slate-200/80 bg-white/90 backdrop-blur-xl'
+            : 'border-white/10 bg-gradient-to-b from-[#0A0E14]/70 to-transparent'
       }`}
     >
-      <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-8 px-6 lg:h-[72px] lg:px-8">
-        {/* Zone 1: Single-line Brand Wordmark */}
-        <a
-          href="#top"
-          aria-label="Dania Advertising home"
-          className="rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#009FE3]"
-        >
-          <BrandLogo inverted={!scrolled && !mobileMenuOpen} />
+      <div className="wrap flex h-16 items-center justify-between gap-6 lg:h-20">
+        <a href="#top" aria-label="Dania Advertising home" onClick={handleLinkClick}>
+          <BrandLogo inverted={!solid} />
         </a>
 
-        {/* Zone 2: 5 clean single-line navigation links */}
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-9 lg:flex">
           {NAV_LINKS.map((link) => {
             const isActive = activeSection === link.href;
             return (
               <a
                 key={link.href}
                 href={link.href}
-                className={`relative py-1.5 text-sm font-medium whitespace-nowrap shrink-0 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#009FE3] ${
-                  scrolled
-                    ? isActive
-                      ? 'text-[#009FE3]'
-                      : 'text-slate-700 hover:text-[#0B111A]'
-                    : isActive
-                      ? 'text-[#38BDF8]'
-                      : 'text-white/85 hover:text-white'
+                className={`relative py-2 text-[0.9375rem] font-medium transition-colors ${
+                  solid
+                    ? isActive ? 'text-[#0A0E14]' : 'text-slate-500 hover:text-[#0A0E14]'
+                    : isActive ? 'text-white' : 'text-white/70 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -98,7 +110,7 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
                   <motion.span
                     layoutId="navbar-active-indicator"
                     transition={{ type: 'spring', stiffness: 380, damping: 32 }}
-                    className="absolute right-0 bottom-0 left-0 h-[2px] rounded-full bg-[#009FE3]"
+                    className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-[#009FE3]"
                   />
                 )}
               </a>
@@ -106,14 +118,13 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
           })}
         </nav>
 
-        {/* Zone 3: 1 primary CTA action */}
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex shrink-0 items-center gap-3">
           <button
             type="button"
             onClick={onOpenQuote}
-            className="hidden cursor-pointer rounded-md bg-[#009FE3] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#007DB5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009FE3] md:inline-flex"
+            className={`btn hidden !min-h-11 lg:inline-flex ${solid ? 'btn-dark' : 'btn-light'}`}
           >
-            Get a Quote
+            Get a quote
           </button>
 
           <button
@@ -121,10 +132,8 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
             aria-expanded={mobileMenuOpen}
-            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-md transition-colors md:hidden ${
-              scrolled || mobileMenuOpen
-                ? 'text-[#0B111A] hover:bg-slate-100'
-                : 'text-white hover:bg-white/10'
+            className={`inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border lg:hidden ${
+              solid ? 'border-slate-200 text-[#0A0E14]' : 'border-white/20 text-white'
             }`}
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -132,39 +141,39 @@ export function Navbar({ onOpenQuote }: NavbarProps) {
         </div>
       </div>
 
-      {/* Mobile Navigation Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-t border-slate-200 bg-white px-6 py-5 md:hidden"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            className="h-[calc(100dvh-4rem)] overflow-y-auto bg-[#0A0E14] lg:hidden"
           >
-            <nav aria-label="Mobile navigation" className="flex flex-col gap-1">
+            <nav aria-label="Mobile navigation" className="wrap flex min-h-full flex-col pt-4 pb-8">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={handleLinkClick}
-                  className={`flex min-h-[44px] items-center rounded-md px-2 text-base font-medium transition-colors hover:bg-slate-50 hover:text-[#009FE3] ${
-                    activeSection === link.href ? 'bg-slate-50 text-[#009FE3]' : 'text-slate-800'
+                  className={`border-b border-white/10 py-5 font-display text-3xl font-semibold [font-stretch:112%] ${
+                    activeSection === link.href ? 'text-[#38BDF8]' : 'text-white'
                   }`}
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="mt-4 border-t border-slate-100 pt-4">
+              <div className="mt-auto pt-8">
                 <button
                   type="button"
                   onClick={() => {
                     setMobileMenuOpen(false);
-                    onOpenQuote();
+                    // Wait for the scroll lock to lift before scrolling.
+                    setTimeout(onOpenQuote, 50);
                   }}
-                  className="flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-md bg-[#009FE3] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[#007DB5]"
+                  className="btn btn-primary w-full"
                 >
-                  Get a Quote
+                  Get a quote
                 </button>
               </div>
             </nav>

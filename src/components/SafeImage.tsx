@@ -21,7 +21,7 @@ export function SafeImage({
   if (hasError) {
     return (
       <div
-        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#162336] to-[#0B111A] p-6 text-center text-white ${className}`}
+        className={`flex flex-col items-center justify-center bg-gradient-to-br from-[#0F172A] via-[#162336] to-[#0A0E14] p-6 text-center text-white ${className}`}
         role="img"
         aria-label={alt}
       >

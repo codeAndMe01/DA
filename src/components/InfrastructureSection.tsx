@@ -39,28 +39,20 @@ export function InfrastructureSection() {
   };
 
   return (
-    <section id="infrastructure" className="bg-[#0B111A] py-20 text-white lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="infrastructure" className="section bg-[#0A0E14] text-white">
+      <div className="wrap">
         {/* Section header */}
-        <div className="flex flex-col justify-between gap-6 border-b border-white/10 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="text-sm font-medium text-[#009FE3]">
-              Manufacturing &amp; Execution Infrastructure
-            </p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-white sm:text-4xl">
-              In-house machinery, two-shift printing, and our own rollout fleet.
-            </h2>
-          </div>
-          <p className="max-w-md text-sm leading-relaxed text-slate-300">
-            Unlike brokers who outsource jobs, Dania Advertising operates dedicated solvent
-            printers, eco-solvent presses, lamination lines, and 50+ full-time print and field
-            specialists directly from our Lucknow facility.
+        <div className="section-head">
+          <h2 className="h2">Our own machines, crews and vehicles.</h2>
+          <p className="lede !text-slate-400">
+            We don't broker your job out. Printing, lamination, fabrication and installation run from
+            our Lucknow facility with 50+ full-time specialists.
           </p>
         </div>
 
         {/* Row 1: Real Production Floor Video + Interactive Machine Specification Inspector */}
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-          <div className="relative overflow-hidden bg-[#131C2B] lg:col-span-6">
+        <div className="mt-10 grid grid-cols-1 items-stretch gap-4 lg:mt-16 lg:gap-6 lg:grid-cols-12">
+          <div className="relative overflow-hidden rounded-2xl bg-[#111823] lg:col-span-6">
             <video
               ref={videoRef}
               autoPlay
@@ -68,13 +60,13 @@ export function InfrastructureSection() {
               muted
               playsInline
               poster={MEDIA_SLOTS.facilityPrinter}
-              className="h-full min-h-[340px] w-full object-cover"
+              className="h-full min-h-[420px] w-full object-cover"
             >
               <source src={MEDIA_SLOTS.productionVideo} type="video/mp4" />
             </video>
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0B111A]/90 via-[#0B111A]/20 to-transparent"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#0A0E14]/90 via-[#0A0E14]/20 to-transparent"
             />
 
             {/* Video playback controls */}
@@ -83,7 +75,7 @@ export function InfrastructureSection() {
                 type="button"
                 onClick={togglePlay}
                 aria-label={isPlaying ? 'Pause production video' : 'Play production video'}
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md bg-[#0B111A]/80 text-white backdrop-blur-sm transition-colors hover:bg-[#009FE3]"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0A0E14]/80 text-white backdrop-blur-sm transition-colors hover:bg-[#009FE3]"
               >
                 {isPlaying ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4" />}
               </button>
@@ -91,14 +83,14 @@ export function InfrastructureSection() {
                 type="button"
                 onClick={toggleMute}
                 aria-label={isMuted ? 'Unmute production video' : 'Mute production video'}
-                className="inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-md bg-[#0B111A]/80 text-white backdrop-blur-sm transition-colors hover:bg-[#009FE3]"
+                className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-[#0A0E14]/80 text-white backdrop-blur-sm transition-colors hover:bg-[#009FE3]"
               >
                 {isMuted ? <VolumeX className="h-4 w-4" /> : <Volume2 className="h-4 w-4" />}
               </button>
             </div>
 
             <div className="absolute right-6 bottom-6 left-6">
-              <p className="font-mono text-xs font-medium text-[#009FE3] tabular-nums">
+              <p className="text-xs font-medium text-[#009FE3] tabular-nums">
                 Live Production Floor · Dollar Bigboss Campaign Run
               </p>
               <p className="mt-1 font-display text-lg font-bold text-white">
@@ -110,13 +102,13 @@ export function InfrastructureSection() {
             </div>
           </div>
 
-          <div className="flex flex-col justify-between border border-white/10 bg-[#111927] p-6 sm:p-8 lg:col-span-6">
+          <div className="flex min-w-0 flex-col justify-between rounded-2xl bg-[#111823] p-5 sm:p-8 lg:col-span-6">
             <div>
               {/* Machine selector tabs */}
               <div
                 role="tablist"
                 aria-label="Inspect machinery specifications"
-                className="flex flex-wrap gap-1.5 rounded-md bg-[#0B111A] p-1"
+                className="flex gap-1 rounded-full bg-[#0A0E14] p-1"
               >
                 {MACHINERY_SPECS.map((machine) => {
                   const isSelected = machine.id === activeMachine.id;
@@ -127,13 +119,13 @@ export function InfrastructureSection() {
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setActiveMachineId(machine.id)}
-                      className={`flex-1 cursor-pointer rounded px-3 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                      className={`min-h-10 min-w-0 flex-1 cursor-pointer truncate rounded-full px-2 text-xs font-semibold transition-colors duration-150 ${
                         isSelected
-                          ? 'bg-[#009FE3] text-white'
+                          ? 'bg-white text-[#0A0E14]'
                           : 'text-slate-300 hover:text-white'
                       }`}
                     >
-                      {machine.model.split(' ')[0]} {machine.model.split(' ')[1]}
+                      {machine.model.split(' ')[0]}
                     </button>
                   );
                 })}
@@ -158,7 +150,7 @@ export function InfrastructureSection() {
                     <dt className="text-xs font-medium text-slate-400 sm:col-span-4">
                       {spec.label}
                     </dt>
-                    <dd className="font-mono text-xs font-medium text-white tabular-nums sm:col-span-8">
+                    <dd className="text-xs font-medium text-white tabular-nums sm:col-span-8">
                       {spec.value}
                     </dd>
                   </div>
@@ -166,7 +158,7 @@ export function InfrastructureSection() {
               </dl>
             </div>
 
-            <p className="mt-5 font-mono text-xs text-slate-400 tabular-nums">
+            <p className="mt-5 text-xs text-slate-400 tabular-nums">
               Highlight: <span className="text-white">{activeMachine.highlight}</span>
             </p>
           </div>
@@ -183,7 +175,18 @@ export function InfrastructureSection() {
             </p>
           </div>
 
-          <div className="mt-5 overflow-x-auto border border-white/10">
+          {/* Phones: stacked rows instead of a sideways-scrolling table */}
+          <ul className="mt-5 divide-y divide-white/10 border-y border-white/10 md:hidden">
+            {DAILY_CAPACITY.map((row) => (
+              <li key={row.activity} className="py-4">
+                <p className="text-sm text-slate-400">{row.activity}</p>
+                <p className="mt-1 font-display text-lg font-semibold tabular-nums">{row.dailyOutput}</p>
+                <p className="mt-1 text-xs text-slate-500">{row.teamStructure}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 hidden overflow-x-auto rounded-2xl border border-white/10 md:block">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
                 <tr className="border-b border-white/10 bg-[#111927] text-xs font-semibold text-slate-300">
@@ -200,7 +203,7 @@ export function InfrastructureSection() {
                       {row.division}
                     </td>
                     <td className="px-5 py-4 font-medium text-white">{row.activity}</td>
-                    <td className="px-5 py-4 font-mono text-sm font-semibold text-white tabular-nums whitespace-nowrap">
+                    <td className="px-5 py-4 text-sm font-semibold text-white tabular-nums whitespace-nowrap">
                       {row.dailyOutput}
                     </td>
                     <td className="px-5 py-4 text-xs text-slate-300">{row.teamStructure}</td>
@@ -212,13 +215,13 @@ export function InfrastructureSection() {
         </div>
 
         {/* Row 3: Team Structure & Interactive Regional Coverage Footprint */}
-        <div className="mt-14 grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div className="mt-4 grid grid-cols-1 gap-4 lg:mt-6 lg:grid-cols-12 lg:gap-6">
           {/* Manpower & Fleet summary */}
-          <div className="grid grid-cols-1 gap-6 border border-white/10 bg-[#111927] p-6 sm:grid-cols-3 sm:p-8 lg:col-span-5 lg:grid-cols-1">
+          <div className="grid grid-cols-1 gap-6 rounded-2xl bg-[#111823] p-6 sm:grid-cols-3 sm:p-8 lg:col-span-5 lg:grid-cols-1">
             <div className="flex items-start gap-4">
               <Users className="mt-0.5 h-5 w-5 shrink-0 text-[#009FE3]" aria-hidden="true" />
               <div>
-                <p className="font-mono text-lg font-bold text-white tabular-nums">
+                <p className="text-lg font-bold text-white tabular-nums">
                   47 – 52 Full-Time Staff
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
@@ -231,7 +234,7 @@ export function InfrastructureSection() {
             <div className="flex items-start gap-4 border-t border-white/10 pt-5 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-5">
               <Wrench className="mt-0.5 h-5 w-5 shrink-0 text-[#009FE3]" aria-hidden="true" />
               <div>
-                <p className="font-mono text-lg font-bold text-white tabular-nums">
+                <p className="text-lg font-bold text-white tabular-nums">
                   5 Work Supervisors
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
@@ -244,7 +247,7 @@ export function InfrastructureSection() {
             <div className="flex items-start gap-4 border-t border-white/10 pt-5 sm:border-t-0 sm:pt-0 lg:border-t lg:pt-5">
               <Truck className="mt-0.5 h-5 w-5 shrink-0 text-[#009FE3]" aria-hidden="true" />
               <div>
-                <p className="font-mono text-lg font-bold text-white tabular-nums">
+                <p className="text-lg font-bold text-white tabular-nums">
                   9 Installation Vehicles
                 </p>
                 <p className="mt-1 text-xs leading-relaxed text-slate-300">
@@ -256,7 +259,7 @@ export function InfrastructureSection() {
           </div>
 
           {/* Interactive Coverage Region Explorer */}
-          <div className="flex flex-col justify-between border border-white/10 bg-[#111927] p-6 sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between rounded-2xl bg-[#111823] p-5 sm:p-8 lg:col-span-7">
             <div>
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
@@ -269,7 +272,7 @@ export function InfrastructureSection() {
                 <div
                   role="tablist"
                   aria-label="Select operating region"
-                  className="flex items-center gap-1 rounded-md bg-[#0B111A] p-1"
+                  className="flex w-full gap-1 rounded-2xl bg-[#0A0E14] p-1 sm:w-auto"
                 >
                   {COVERAGE_ZONES.map((zone) => {
                     const isSelected = zone.id === activeZone.id;
@@ -280,13 +283,13 @@ export function InfrastructureSection() {
                         role="tab"
                         aria-selected={isSelected}
                         onClick={() => setActiveZoneId(zone.id)}
-                        className={`cursor-pointer rounded px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                        className={`min-h-10 flex-1 cursor-pointer rounded-xl px-3 py-1.5 text-xs font-semibold transition-colors ${
                           isSelected
-                            ? 'bg-[#009FE3] text-white'
+                            ? 'bg-white text-[#0A0E14]'
                             : 'text-slate-300 hover:text-white'
                         }`}
                       >
-                        {zone.name}
+                        {zone.name.split(' (')[0]}
                       </button>
                     );
                   })}
@@ -313,7 +316,7 @@ export function InfrastructureSection() {
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5 text-xs text-slate-400">
               <span>Headquartered in Lucknow (U.P.)</span>
-              <span className="font-mono tabular-nums text-slate-300">
+              <span className="tabular-nums text-slate-300">
                 Single-Site &amp; Multi-District Execution
               </span>
             </div>

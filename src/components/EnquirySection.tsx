@@ -99,14 +99,16 @@ export function EnquirySection({
     setErrorMessage('');
   };
 
+  const briefText = `Reference: ${submittedRef}\nName: ${fullName}\nCompany: ${companyName || '-'}\nEmail: ${email}\nPhone: ${phone}\nServices: ${SERVICE_PILLARS.filter((s) => selectedServices.includes(s.id)).map((s) => s.shortTitle).join(', ')}\nFinish: ${illumination}\nScale: ${estateSize}\nRegion: ${region}\nEst. area: ${estimatedArea || 'TBD'}\nNotes: ${notes || '-'}`;
+
   return (
-    <section id="contact" className="border-t border-slate-200 bg-[#F4F6F8] py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+    <section id="contact" className="section bg-[#F3F4F6]">
+      <div className="wrap">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           {/* Left column: Direct leadership & operations contacts */}
-          <div className="lg:col-span-5">
-            <p className="text-sm font-medium text-[#009FE3]">Start a Conversation</p>
-            <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#0B111A] sm:text-4xl">
+          <div className="contents lg:col-span-5 lg:block">
+            <div>
+                        <h2 className="mt-2 h2">
               Tell us about your rollout or signage brief.
             </h2>
             <p className="mt-4 text-sm leading-relaxed text-slate-600 sm:text-base">
@@ -114,13 +116,16 @@ export function EnquirySection({
               or WhatsApp for urgent site surveys and tender quotes.
             </p>
 
-            <div className="mt-8 space-y-4">
+            </div>
+
+            {/* On phones the form comes before the contact cards */}
+            <div className="order-last space-y-3 lg:mt-10">
               {COMPANY_INFO.contacts.map((person) => (
                 <div
                   key={person.name}
-                  className="border border-slate-200 bg-white p-5"
+                  className="rounded-2xl bg-white p-5"
                 >
-                  <p className="font-display text-base font-bold text-[#0B111A]">
+                  <p className="font-display text-base font-bold text-[#0A0E14]">
                     {person.name}
                   </p>
                   <p className="text-xs text-slate-500">{person.role}</p>
@@ -128,7 +133,7 @@ export function EnquirySection({
                   <div className="mt-4 flex flex-col gap-2.5 text-sm">
                     <a
                       href={`tel:${person.phoneHref}`}
-                      className="inline-flex items-center gap-2.5 font-mono font-medium text-[#0B111A] tabular-nums hover:text-[#009FE3]"
+                      className="inline-flex items-center gap-2.5 font-medium text-[#0A0E14] tabular-nums hover:text-[#009FE3]"
                     >
                       <Phone className="h-4 w-4 text-[#009FE3]" aria-hidden="true" />
                       {person.phoneDisplay}
@@ -156,56 +161,57 @@ export function EnquirySection({
           </div>
 
           {/* Right column: Astley-style 3-step Project Scope Configurator */}
-          <div className="border border-slate-200 bg-white p-6 sm:p-8 lg:col-span-7">
+          <div className="min-w-0 self-start rounded-3xl bg-white p-5 shadow-xl shadow-slate-900/5 sm:p-10 lg:col-span-7">
             {submittedRef ? (
               <div className="py-8 text-center sm:px-6">
                 <CheckCircle2
                   className="mx-auto h-12 w-12 text-[#009FE3]"
                   aria-hidden="true"
                 />
-                <p className="mt-4 font-mono text-xs font-semibold text-[#009FE3] tabular-nums">
-                  Enquiry Reference: {submittedRef}
+                <p className="mt-4 text-sm font-semibold text-[#00719F] tabular-nums">
+                  Reference {submittedRef}
                 </p>
-                <h3 className="mt-2 font-display text-2xl font-bold text-[#0B111A]">
-                  Project brief received
+                <h3 className="mt-2 font-display text-2xl font-semibold text-[#0A0E14]">
+                  Your brief is ready. Send it to us.
                 </h3>
                 <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-slate-600">
-                  Thank you, <span className="font-semibold text-[#0B111A]">{fullName}</span>. Our
-                  estimating team in Lucknow will review your{' '}
-                  <span className="font-semibold text-[#0B111A]">{region}</span> scope ({estateSize})
-                  and respond within the next business day.
+                  Thank you, <span className="font-semibold text-[#0A0E14]">{fullName}</span>. It
+                  reaches our Lucknow team only once you press send in WhatsApp or your email app.
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+                <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+                  <a
+                    href={`${COMPANY_INFO.contacts[0].whatsappHref.split('?')[0]}?text=${encodeURIComponent(briefText)}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-primary"
+                  >
+                    <MessageSquare className="h-4 w-4" aria-hidden="true" />
+                    Send on WhatsApp
+                  </a>
                   <a
                     href={`mailto:contact@daniaadvertising.com?subject=${encodeURIComponent(
                       `Project Brief ${submittedRef} — ${companyName || fullName}`
-                    )}&body=${encodeURIComponent(
-                      `Reference: ${submittedRef}\nServices: ${selectedServices.join(', ')}\nIllumination: ${illumination}\nScale: ${estateSize}\nRegion: ${region}\nEst. Area: ${estimatedArea || 'TBD'}\nPhone: ${phone}\nNotes: ${notes}`
-                    )}`}
-                    className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[#009FE3] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#007DB5]"
+                    )}&body=${encodeURIComponent(briefText)}`}
+                    className="btn btn-dark"
                   >
                     <Mail className="h-4 w-4" aria-hidden="true" />
-                    Send Copy via Email
+                    Send by email
                   </a>
-                  <button
-                    type="button"
-                    onClick={resetForm}
-                    className="min-h-[44px] cursor-pointer rounded-md border border-slate-300 px-5 py-2.5 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                  >
-                    Start Another Brief
-                  </button>
                 </div>
+                <button type="button" onClick={resetForm} className="mt-5 min-h-11 cursor-pointer text-sm font-medium text-slate-500 underline underline-offset-4">
+                  Start another brief
+                </button>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate>
                 {/* Step indicator */}
                 <div className="flex items-center justify-between border-b border-slate-200 pb-5">
                   <div>
-                    <p className="font-mono text-xs font-medium text-[#009FE3] tabular-nums">
+                    <p className="text-xs font-medium text-[#009FE3] tabular-nums">
                       Step {step} of 3
                     </p>
-                    <h3 className="mt-1 font-display text-xl font-bold text-[#0B111A]">
+                    <h3 className="mt-1 font-display text-xl font-bold text-[#0A0E14]">
                       {step === 1 && 'Select Signage & Print Scope'}
                       {step === 2 && 'Rollout Scale & Region'}
                       {step === 3 && 'Your Contact Details'}
@@ -216,7 +222,7 @@ export function EnquirySection({
                     {[1, 2, 3].map((dot) => (
                       <span
                         key={dot}
-                        className={`h-1.5 w-8 transition-colors ${
+                        className={`h-1.5 w-6 rounded-full transition-colors sm:w-10 ${
                           dot <= step ? 'bg-[#009FE3]' : 'bg-slate-200'
                         }`}
                       />
@@ -228,7 +234,7 @@ export function EnquirySection({
                 {step === 1 && (
                   <div className="mt-6 space-y-6">
                     <div>
-                      <p className="text-sm font-semibold text-[#0B111A]">
+                      <p className="text-sm font-semibold text-[#0A0E14]">
                         Which capabilities do you require?
                       </p>
                       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -240,15 +246,12 @@ export function EnquirySection({
                               type="button"
                               aria-pressed={active}
                               onClick={() => toggleService(service.id)}
-                              className={`cursor-pointer border px-4 py-3 text-left text-sm font-medium transition-colors ${
+                              className={`min-h-12 cursor-pointer rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
                                 active
-                                  ? 'border-[#009FE3] bg-[#009FE3]/5 text-[#0B111A]'
+                                  ? 'border-[#009FE3] bg-[#009FE3]/5 text-[#0A0E14]'
                                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                               }`}
                             >
-                              <span className="font-mono text-xs text-[#009FE3] mr-2">
-                                {service.index}
-                              </span>
                               {service.shortTitle}
                             </button>
                           );
@@ -257,7 +260,7 @@ export function EnquirySection({
                     </div>
 
                     <div>
-                      <p className="text-sm font-semibold text-[#0B111A]">
+                      <p className="text-sm font-semibold text-[#0A0E14]">
                         Preferred illumination or media finish
                       </p>
                       <div className="mt-3 flex flex-wrap gap-2">
@@ -269,9 +272,9 @@ export function EnquirySection({
                               type="button"
                               aria-pressed={active}
                               onClick={() => setIllumination(option)}
-                              className={`cursor-pointer rounded-md border px-3.5 py-2 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors ${
+                              className={`min-h-11 cursor-pointer rounded-full border px-4 text-sm font-medium transition-colors ${
                                 active
-                                  ? 'border-[#0B111A] bg-[#0B111A] text-white'
+                                  ? 'border-[#0A0E14] bg-[#0A0E14] text-white'
                                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-400'
                               }`}
                             >
@@ -286,7 +289,7 @@ export function EnquirySection({
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#009FE3] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#007DB5]"
+                        className="btn btn-primary"
                       >
                         Continue to Scale &amp; Region
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -299,7 +302,7 @@ export function EnquirySection({
                 {step === 2 && (
                   <div className="mt-6 space-y-6">
                     <div>
-                      <p className="text-sm font-semibold text-[#0B111A]">
+                      <p className="text-sm font-semibold text-[#0A0E14]">
                         Estimated project or rollout size
                       </p>
                       <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
@@ -311,9 +314,9 @@ export function EnquirySection({
                               type="button"
                               aria-pressed={active}
                               onClick={() => setEstateSize(size)}
-                              className={`cursor-pointer border px-4 py-3 text-left text-sm font-medium transition-colors ${
+                              className={`min-h-12 cursor-pointer rounded-xl border px-4 py-3 text-left text-sm font-medium transition-colors ${
                                 active
-                                  ? 'border-[#009FE3] bg-[#009FE3]/5 text-[#0B111A]'
+                                  ? 'border-[#009FE3] bg-[#009FE3]/5 text-[#0A0E14]'
                                   : 'border-slate-200 bg-white text-slate-700 hover:border-slate-300'
                               }`}
                             >
@@ -328,7 +331,7 @@ export function EnquirySection({
                       <div>
                         <label
                           htmlFor="enquiry-region"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Execution Region
                         </label>
@@ -336,7 +339,7 @@ export function EnquirySection({
                           id="enquiry-region"
                           value={region}
                           onChange={(e) => setRegion(e.target.value)}
-                          className="mt-2 w-full border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B111A] focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         >
                           {REGIONS.map((item) => (
                             <option key={item} value={item}>
@@ -349,7 +352,7 @@ export function EnquirySection({
                       <div>
                         <label
                           htmlFor="enquiry-area"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Approximate Area (sq. ft., optional)
                         </label>
@@ -359,7 +362,7 @@ export function EnquirySection({
                           value={estimatedArea}
                           onChange={(e) => setEstimatedArea(e.target.value)}
                           placeholder="e.g. 2,500 sq. ft."
-                          className="mt-2 w-full border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         />
                       </div>
                     </div>
@@ -368,7 +371,7 @@ export function EnquirySection({
                       <button
                         type="button"
                         onClick={() => setStep(1)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0B111A]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0A0E14]"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         Back
@@ -376,7 +379,7 @@ export function EnquirySection({
                       <button
                         type="button"
                         onClick={() => setStep(3)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-md bg-[#009FE3] px-6 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#007DB5]"
+                        className="btn btn-primary"
                       >
                         Continue to Details
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -392,7 +395,7 @@ export function EnquirySection({
                       <div>
                         <label
                           htmlFor="enquiry-name"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Your Name *
                         </label>
@@ -403,13 +406,13 @@ export function EnquirySection({
                           value={fullName}
                           onChange={(e) => setFullName(e.target.value)}
                           placeholder="Full name"
-                          className="mt-1.5 w-full border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="enquiry-company"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Brand / Company Name
                         </label>
@@ -419,7 +422,7 @@ export function EnquirySection({
                           value={companyName}
                           onChange={(e) => setCompanyName(e.target.value)}
                           placeholder="Organization name"
-                          className="mt-1.5 w-full border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         />
                       </div>
                     </div>
@@ -428,7 +431,7 @@ export function EnquirySection({
                       <div>
                         <label
                           htmlFor="enquiry-email"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Work Email *
                         </label>
@@ -439,13 +442,13 @@ export function EnquirySection({
                           value={email}
                           onChange={(e) => setEmail(e.target.value)}
                           placeholder="name@company.com"
-                          className="mt-1.5 w-full border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         />
                       </div>
                       <div>
                         <label
                           htmlFor="enquiry-phone"
-                          className="block text-sm font-semibold text-[#0B111A]"
+                          className="block text-sm font-semibold text-[#0A0E14]"
                         >
                           Phone / WhatsApp *
                         </label>
@@ -456,7 +459,7 @@ export function EnquirySection({
                           value={phone}
                           onChange={(e) => setPhone(e.target.value)}
                           placeholder="+91 98XXXXXXXX"
-                          className="mt-1.5 w-full border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                          className="field"
                         />
                       </div>
                     </div>
@@ -464,7 +467,7 @@ export function EnquirySection({
                     <div>
                       <label
                         htmlFor="enquiry-notes"
-                        className="block text-sm font-semibold text-[#0B111A]"
+                        className="block text-sm font-semibold text-[#0A0E14]"
                       >
                         Project Notes or Target Timeline
                       </label>
@@ -474,7 +477,7 @@ export function EnquirySection({
                         value={notes}
                         onChange={(e) => setNotes(e.target.value)}
                         placeholder="Share dimensions, outlet count, target launch dates, or artwork notes..."
-                        className="mt-1.5 w-full border border-slate-300 px-3.5 py-2.5 text-sm text-[#0B111A] placeholder:text-slate-400 focus:border-[#009FE3] focus:outline-none"
+                        className="field"
                       />
                     </div>
 
@@ -488,16 +491,16 @@ export function EnquirySection({
                       <button
                         type="button"
                         onClick={() => setStep(2)}
-                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0B111A]"
+                        className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 text-sm font-medium text-slate-600 hover:text-[#0A0E14]"
                       >
                         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
                         Back
                       </button>
                       <button
                         type="submit"
-                        className="inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-md bg-[#009FE3] px-7 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 hover:bg-[#007DB5]"
+                        className="btn btn-primary"
                       >
-                        Request Project Quote
+                        Prepare my brief
                         <ArrowRight className="h-4 w-4" aria-hidden="true" />
                       </button>
                     </div>

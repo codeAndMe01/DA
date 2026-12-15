@@ -31,28 +31,23 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
       : activeService.imageAlt;
 
   return (
-    <section id="services" className="bg-white py-20 lg:py-28">
-      <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <section id="services" className="section bg-white">
+      <div className="wrap">
         {/* Section header */}
         <Reveal>
-          <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-10 lg:flex-row lg:items-end">
-            <div className="max-w-2xl">
-              <p className="text-sm font-medium text-[#009FE3]">Concept-to-Completion Services</p>
-              <h2 className="mt-2 font-display text-3xl font-bold tracking-tight text-[#0B111A] sm:text-4xl">
-                One partner from site survey and printing to nationwide installation.
-              </h2>
-            </div>
-            <p className="max-w-md text-sm leading-relaxed text-slate-600 sm:text-base">
-              Every stage is controlled in-house—eliminating third-party bottlenecks and guaranteeing
-              consistent brand fidelity across single flagship outlets or multi-city dealer rollouts.
+          <div className="section-head">
+            <h2 className="h2">One partner from site survey to installation.</h2>
+            <p className="lede">
+              Design, printing, fabrication and fitting stay in-house, so your brand looks the same at
+              one flagship store or across many cities.
             </p>
           </div>
         </Reveal>
 
         {/* Interactive Astley-style split explorer */}
-        <div className="mt-12 grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-12">
-          {/* Left column: Numbered capability index */}
-          <div className="flex flex-col divide-y divide-slate-200 border-y border-slate-200 lg:col-span-5">
+        <div className="mt-10 grid grid-cols-1 items-start gap-6 lg:mt-16 lg:grid-cols-12 lg:gap-16">
+          {/* Phones: swipeable chips keep the showcase in view */}
+          <div className="swipe lg:!hidden">
             {SERVICE_PILLARS.map((service) => {
               const isSelected = service.id === activeService.id;
               return (
@@ -61,55 +56,52 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
                   type="button"
                   onClick={() => setActiveId(service.id)}
                   aria-pressed={isSelected}
-                  className={`group flex w-full cursor-pointer items-start justify-between gap-4 py-5 text-left transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009FE3] ${
-                    isSelected ? 'text-[#0B111A]' : 'text-slate-500 hover:text-[#0B111A]'
+                  className={`min-h-11 cursor-pointer whitespace-nowrap rounded-full border px-5 text-sm font-semibold ${
+                    isSelected ? 'border-[#0A0E14] bg-[#0A0E14] text-white' : 'border-slate-300 text-slate-600'
                   }`}
                 >
-                  <div className="flex items-start gap-4">
-                    <span
-                      className={`font-mono text-sm font-medium tabular-nums pt-0.5 ${
-                        isSelected ? 'text-[#009FE3]' : 'text-slate-400 group-hover:text-slate-600'
-                      }`}
-                    >
-                      {service.index}
+                  {service.shortTitle}
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Desktop: capability index */}
+          <div className="hidden flex-col lg:col-span-5 lg:flex">
+            {SERVICE_PILLARS.map((service) => {
+              const isSelected = service.id === activeService.id;
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  onClick={() => setActiveId(service.id)}
+                  aria-pressed={isSelected}
+                  className={`group relative flex w-full cursor-pointer items-start justify-between gap-4 border-b border-slate-200 py-7 text-left transition-colors ${
+                    isSelected ? 'text-[#0A0E14]' : 'text-slate-400 hover:text-[#0A0E14]'
+                  }`}
+                >
+                  <span>
+                    <span className="block font-display text-2xl font-semibold tracking-tight [font-stretch:112%]">
+                      {service.title}
                     </span>
-                    <div>
-                      <span className="block font-display text-lg font-semibold tracking-tight">
-                        {service.title}
+                    {isSelected && (
+                      <span className="mt-2 block text-[0.9375rem] leading-relaxed text-slate-600">
+                        {service.tagline}
                       </span>
-                      <AnimatePresence initial={false}>
-                        {isSelected && (
-                          <motion.span
-                            initial={{ opacity: 0, height: 0 }}
-                            animate={{ opacity: 1, height: 'auto' }}
-                            exit={{ opacity: 0, height: 0 }}
-                            transition={{ duration: 0.22 }}
-                            className="mt-1.5 block overflow-hidden text-sm leading-relaxed text-slate-600"
-                          >
-                            {service.tagline}
-                          </motion.span>
-                        )}
-                      </AnimatePresence>
-                    </div>
-                  </div>
-                  <ArrowRight
-                    aria-hidden="true"
-                    className={`mt-1 h-4 w-4 shrink-0 transition-transform duration-150 ${
-                      isSelected
-                        ? 'translate-x-0.5 text-[#009FE3]'
-                        : 'text-slate-300 group-hover:translate-x-0.5 group-hover:text-slate-600'
-                    }`}
-                  />
+                    )}
+                  </span>
+                  <ArrowRight aria-hidden="true" className={`mt-1.5 h-5 w-5 shrink-0 ${isSelected ? 'text-[#0077ab]' : 'text-slate-300'}`} />
+                  {isSelected && <span aria-hidden="true" className="led-edge absolute inset-x-0 -bottom-px" />}
                 </button>
               );
             })}
           </div>
 
           {/* Right column: Active service showcase */}
-          <div className="flex flex-col justify-between bg-[#F4F6F8] p-6 sm:p-8 lg:col-span-7">
+          <div className="flex min-w-0 flex-col justify-between lg:col-span-7">
             <div>
               {/* Visual frame with real production video for Print or Day/Night illumination switcher for ACP/LED */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-[#0B111A]">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#0A0E14] sm:aspect-[16/10]">
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeService.id === 'large-format-print' ? 'video' : displayedImage}
@@ -142,30 +134,30 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
                 </AnimatePresence>
 
                 {activeService.supportsDayNight && (
-                  <div className="absolute right-4 bottom-4 flex items-center gap-1 rounded-md bg-[#0B111A]/85 p-1 backdrop-blur-md">
+                  <div className="absolute right-3 bottom-3 flex items-center gap-1 rounded-full bg-[#0A0E14]/85 p-1 backdrop-blur-md">
                     <button
                       type="button"
                       onClick={() => setIlluminationMode('day')}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                         illuminationMode === 'day'
-                          ? 'bg-white text-[#0B111A]'
+                          ? 'bg-white text-[#0A0E14]'
                           : 'text-slate-200 hover:text-white'
                       }`}
                     >
                       <Sun className="h-3.5 w-3.5" aria-hidden="true" />
-                      Daylight View
+                      Day
                     </button>
                     <button
                       type="button"
                       onClick={() => setIlluminationMode('night')}
-                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded px-3 py-1.5 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
+                      className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium whitespace-nowrap shrink-0 transition-colors ${
                         illuminationMode === 'night'
                           ? 'bg-[#009FE3] text-white'
                           : 'text-slate-200 hover:text-white'
                       }`}
                     >
                       <Moon className="h-3.5 w-3.5" aria-hidden="true" />
-                      Illuminated Night
+                      Night
                     </button>
                   </div>
                 )}
@@ -174,11 +166,11 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
               {/* Service narrative & deliverables */}
               <div className="mt-7">
                 <div className="flex flex-wrap items-baseline justify-between gap-4">
-                  <h3 className="font-display text-2xl font-bold tracking-tight text-[#0B111A]">
+                  <h3 className="font-display text-2xl font-semibold tracking-tight text-[#0A0E14]">
                     {activeService.title}
                   </h3>
-                  <div className="text-right">
-                    <span className="font-mono text-sm font-semibold text-[#009FE3] tabular-nums">
+                  <div>
+                    <span className="text-sm font-semibold text-[#009FE3] tabular-nums">
                       {activeService.capacityMetric}
                     </span>
                     <span className="ml-2 text-xs text-slate-500">
@@ -209,13 +201,13 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
             </div>
 
             <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-slate-200/80 pt-6">
-              <p className="text-xs text-slate-500">
+              <p className="text-sm text-slate-500">
                 Includes site measurement, production, supervision &amp; installation.
               </p>
               <button
                 type="button"
                 onClick={() => onSelectServiceForQuote(activeService.id)}
-                className="inline-flex min-h-[42px] cursor-pointer items-center gap-2 rounded-md bg-[#0B111A] px-5 py-2.5 text-sm font-semibold text-white whitespace-nowrap shrink-0 transition-colors duration-150 hover:bg-[#009FE3] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009FE3]"
+                className="btn btn-dark w-full sm:w-auto"
               >
                 Enquire About {activeService.shortTitle}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />

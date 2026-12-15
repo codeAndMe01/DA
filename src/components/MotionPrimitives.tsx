@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useInView, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { ArrowUp, MessageSquare } from 'lucide-react';
+import { ArrowUp, MessageSquare, Phone } from 'lucide-react';
+import { COMPANY_INFO } from '../data/daniaData';
 
 /**
  * Sleek top-of-viewport reading/scroll progress bar.
@@ -106,86 +107,54 @@ interface FloatingQuickActionsProps {
 }
 
 /**
- * Floating "Quick Quote" + "Back to Top" pill that appears after scrolling past the hero.
+ * Quick contact actions once the visitor is past the hero. Hidden while the
+ * enquiry section or footer is on screen so it never covers the form.
  */
 export function FloatingQuickActions({ onOpenQuote }: FloatingQuickActionsProps) {
   const [visible, setVisible] = useState(false);
+  const contact = COMPANY_INFO.contacts[0];
 
   useEffect(() => {
     const onScroll = () => {
-      setVisible(window.scrollY > 520);
+      const form = document.getElementById('contact');
+      const reachedForm = form ? form.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
+      setVisible(window.scrollY > window.innerHeight * 0.8 && !reachedForm);
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
+  const round = 'inline-flex h-12 w-12 shrink-0 cursor-pointer items-center justify-center rounded-full border border-white/15 text-white hover:bg-white/10';
 
   return (
     <AnimatePresence>
       {visible && (
-        <>
-          {/* Mobile: Sleek glassmorphic bottom dock */}
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 20 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-3 bottom-3 left-3 z-40 flex items-center justify-between gap-2 rounded-2xl border border-slate-200/80 bg-white/92 p-1.5 shadow-2xl shadow-slate-900/15 backdrop-blur-xl md:hidden"
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: 24 }}
+          transition={{ duration: 0.25 }}
+          className="fixed inset-x-3 bottom-[calc(0.75rem+env(safe-area-inset-bottom))] z-40 flex items-center gap-2 rounded-full bg-[#0A0E14]/92 p-1.5 shadow-2xl shadow-black/25 backdrop-blur-xl md:inset-x-auto md:right-6"
+        >
+          <a href={`tel:${contact.phoneHref}`} aria-label={`Call ${contact.name}`} className={round}>
+            <Phone className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <a href={contact.whatsappHref} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" className={round}>
+            <MessageSquare className="h-5 w-5" aria-hidden="true" />
+          </a>
+          <button type="button" onClick={onOpenQuote} className="btn btn-light flex-1 md:flex-none">
+            Get a quote
+          </button>
+          <button
+            type="button"
+            onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+            aria-label="Back to top"
+            className={round}
           >
-            <a
-              href="#services"
-              className="inline-flex min-h-[42px] flex-1 items-center justify-center rounded-xl bg-slate-100 px-3 text-xs font-semibold text-slate-800 active:scale-[0.98]"
-            >
-              Services
-            </a>
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="inline-flex min-h-[42px] flex-[1.6] cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#009FE3] px-4 text-xs font-semibold text-white shadow-sm shadow-[#009FE3]/30 active:scale-[0.98]"
-            >
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              Get a Quote
-            </button>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="inline-flex h-[42px] w-[42px] shrink-0 cursor-pointer items-center justify-center rounded-xl bg-slate-100 text-slate-700 active:scale-[0.96]"
-            >
-              <ArrowUp className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </motion.div>
-
-          {/* Desktop: Compact floating pill */}
-          <motion.div
-            initial={{ opacity: 0, y: 20, scale: 0.92 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: 16, scale: 0.92 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="fixed right-5 bottom-5 z-40 hidden items-center gap-2 rounded-full border border-slate-200/80 bg-white/90 p-1.5 shadow-xl shadow-slate-900/10 backdrop-blur-md md:flex"
-          >
-            <button
-              type="button"
-              onClick={onOpenQuote}
-              className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[#009FE3] px-4 py-2 text-xs font-semibold text-white transition-colors hover:bg-[#007DB5] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009FE3]"
-            >
-              <MessageSquare className="h-3.5 w-3.5" aria-hidden="true" />
-              Quick Quote
-            </button>
-            <button
-              type="button"
-              onClick={scrollToTop}
-              aria-label="Back to top"
-              className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-slate-100 text-slate-700 transition-colors hover:bg-slate-200 hover:text-[#0B111A] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#009FE3]"
-            >
-              <ArrowUp className="h-4 w-4" aria-hidden="true" />
-            </button>
-          </motion.div>
-        </>
+            <ArrowUp className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </motion.div>
       )}
     </AnimatePresence>
   );
