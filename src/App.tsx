@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { MotionConfig } from 'motion/react';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
@@ -8,7 +7,7 @@ import { InfrastructureSection } from './components/InfrastructureSection';
 import { AboutAndClients } from './components/AboutAndClients';
 import { EnquirySection } from './components/EnquirySection';
 import { Footer } from './components/Footer';
-import { FloatingQuickActions, ScrollProgressBar } from './components/MotionPrimitives';
+import { FloatingQuickActions, ScrollProgressBar, WelcomePopup } from './components/MotionPrimitives';
 
 export default function App() {
   const [preselectedServiceId, setPreselectedServiceId] = useState<string | null>(null);
@@ -33,8 +32,8 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-    <div className="min-h-screen bg-white text-[#0A0E14]">
+    <div className="min-h-screen bg-white text-[#0B111A]">
+      <WelcomePopup />
       <ScrollProgressBar />
       <Navbar onOpenQuote={scrollToEnquiry} />
 
@@ -53,6 +52,5 @@ export default function App() {
       <Footer />
       <FloatingQuickActions onOpenQuote={scrollToEnquiry} />
     </div>
-    </MotionConfig>
   );
 }

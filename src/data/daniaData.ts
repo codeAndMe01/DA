@@ -38,9 +38,9 @@ export const MEDIA_SLOTS: MediaRegistry = {
   productionVideo: '/assets/aistudio/WhatsApp_Video_2026-12-08_at_7.59.11_PM_ee222c38.mp4',
   founderPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.52.16_PM_ee0680d8.jpeg',
   ceoPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.55.37_PM_db6c539d.jpeg',
-  heroPoster: '/src/assets/images/hero_signage_architecture_1797260060468.jpg',
+  heroPoster: '/assets/projects/acp-1-level-two.jpg',
   acpDaylight: '/src/assets/images/service_acp_led_daylight_1797260060272.jpg',
-  acpNight: '/src/assets/images/hero_signage_architecture_1797260060468.jpg',
+  acpNight: '/assets/projects/acp-1-level-two.jpg',
   facilityPrinter: '/src/assets/images/facility_large_format_printer_1797260059805.jpg',
   retailRollout: '/src/assets/images/project_retail_rollout_1797260061944.jpg',
   inshopBranding: '/src/assets/images/project_inshop_branding_1797260063242.jpg',
@@ -51,11 +51,11 @@ export const MEDIA_SLOTS: MediaRegistry = {
 export const LEADERSHIP_TEAM: LeadershipProfile[] = [
   {
     id: 'founder',
-    name: 'Founder & Chairman',
-    title: 'Visionary & Founding Pillar · 30 Years of Excellence',
+    name: 'Shakeel Ahmad (Raju)',
+    title: 'Founder & Chairman · 30 Years of Excellence',
     tenureLabel: 'Est. Lucknow · 30+ Years Legacy',
     photo: MEDIA_SLOTS.founderPhoto,
-    photoAlt: 'Founder and Chairman of Dania Advertising',
+    photoAlt: 'Shakeel Ahmad (Raju) — Founder and Chairman of Dania Advertising',
     quote:
       'Every signboard we fabricate carries a client’s reputation on the street. Precision, honesty, and keeping our delivery word built Dania Advertising over three decades.',
     bio: [
@@ -89,7 +89,7 @@ export const LEADERSHIP_TEAM: LeadershipProfile[] = [
     directContact: {
       phoneDisplay: '+91-7080494444',
       phoneHref: '+917080494444',
-      email: 'abdulla@daniaadvertising.com',
+      email: 'Daniaadvertising@gmail.com',
     },
   },
 ];
@@ -106,6 +106,7 @@ export interface ServicePillar {
   capacityLabel: string;
   image: string;
   imageAlt: string;
+  gallery?: string[];
   supportsDayNight?: boolean;
 }
 
@@ -126,8 +127,13 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     capacityMetric: '700 – 800 sq. ft./day',
     capacityLabel: 'Dedicated GSB & Sign Fabrication',
-    image: MEDIA_SLOTS.acpNight,
-    imageAlt: 'Illuminated 3D LED acrylic channel-letter signage on dark matte ACP facade',
+    image: '/assets/projects/shop-branding-1-ashish-cool-corner.jpg',
+    imageAlt: 'Shop branding and retail kiosk execution at Ashish Cool Corner',
+    gallery: [
+      '/assets/projects/shop-branding-1-ashish-cool-corner.jpg',
+      '/assets/projects/shop-branding-2-maggi-tea-point.jpg',
+      '/assets/projects/shop-branding-3-kiosk-counter.jpg',
+    ],
     supportsDayNight: true,
   },
   {
@@ -165,8 +171,15 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     capacityMetric: '1,200 – 1,500 sq. ft./day',
     capacityLabel: 'In-Shop Branding Execution',
-    image: MEDIA_SLOTS.inshopBranding,
-    imageAlt: 'Modern retail interior featuring wrapped dairy visi-coolers and seamless vinyl wall graphics',
+    image: '/assets/projects/inshop-1-partawal.jpg',
+    imageAlt: 'In-shop counter and retail branding execution at Partawal Bazar',
+    gallery: [
+      '/assets/projects/inshop-1-partawal.jpg',
+      '/assets/projects/inshop-2-nagarauli.jpg',
+      '/assets/projects/inshop-3-partawal-counter.jpg',
+      '/assets/projects/inshop-4-nagarauli-aisle.jpg',
+      '/assets/projects/inshop-5-partawal-interior.jpg',
+    ],
   },
   {
     id: 'concept-design',
@@ -184,8 +197,14 @@ export const SERVICE_PILLARS: ServicePillar[] = [
     ],
     capacityMetric: '5 Field Supervisors',
     capacityLabel: 'Dedicated Quality & Site Control',
-    image: MEDIA_SLOTS.acpDaylight,
-    imageAlt: 'Daylight architectural view of custom dark-bronze ACP fascia with dimensional 3D acrylic signage',
+    image: '/assets/projects/glowsign-1-anup-synthetic.jpg',
+    imageAlt: 'Illuminated Dollar Man Bigboss glowsign board at Anup Synthetic, Gorakhpur',
+    gallery: [
+      '/assets/projects/glowsign-1-anup-synthetic.jpg',
+      '/assets/projects/glowsign-2-shivendra-vastralaya.jpg',
+      '/assets/projects/glowsign-3-aadi-fashion.jpg',
+      '/assets/projects/glowsign-4-ambey-dresses.jpg',
+    ],
   },
   {
     id: 'ooh-rollout',
@@ -288,6 +307,7 @@ export interface CaseStudy {
   featured?: boolean;
   image: string;
   imageAlt: string;
+  gallery?: string[];
   summary: string;
   challenge: string;
   execution: string[];
@@ -298,16 +318,21 @@ export interface CaseStudy {
 export const CASE_STUDIES: CaseStudy[] = [
   {
     id: 'dollar-retail-rollout',
-    title: 'Multi-City Retail Board & Showroom Visibility Rollout',
-    client: 'Dollar Industries Ltd. (Bigboss, Missy & Force)',
+    title: 'Dollar Man Bigboss — Retail Board & Dealer Fascia Rollout',
+    client: 'Dollar Industries Ltd. (Bigboss & Athleisure)',
     category: 'Retail Boards',
-    region: 'UP East & UP West',
+    region: 'Siswa Bazar, Madria & Sikriganj (UP East)',
     scaleMetric: '4,500 sq. ft./day Installation Rate',
     featured: true,
-    image: MEDIA_SLOTS.retailRollout,
-    imageAlt: 'Illuminated retail storefront fascia signage and showroom exterior branding at twilight',
+    image: '/assets/projects/dollar-retail-2-jaiswal-sanvi.jpg',
+    imageAlt: 'Dollar Man Bigboss retail board at Jaiswal Vastralaya and Sanvi Garments, Siswa Bazar',
+    gallery: [
+      '/assets/projects/dollar-retail-1-madria.jpg',
+      '/assets/projects/dollar-retail-2-jaiswal-sanvi.jpg',
+      '/assets/projects/dollar-retail-3-sikriganj.jpg',
+    ],
     summary:
-      'Large-scale fabrication and on-site installation of co-branded dealer fascias, storefront flex boards, and showroom graphics for Dollar Man Bigboss and Dollar Woman Missy outlets.',
+      'Fabrication and on-site installation of co-branded dealer fascias and storefront flex boards for garment outlets including Jaiswal Vastralaya & Sanvi Garments (Siswa Bazar), Moti Lal Heera Lal (Madria), and Sikriganj.',
     challenge:
       'Deliver consistent brand colour accuracy and rapid turnaround across hundreds of diverse high-street garment retail facades with varying architectural dimensions.',
     execution: [
@@ -327,8 +352,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     region: 'Lucknow, Uttar Pradesh',
     scaleMetric: 'Full Exterior & Interior Turnkey',
     featured: false,
-    image: MEDIA_SLOTS.acpDaylight,
-    imageAlt: 'Matte bronze ACP exterior cladding with crisp 3D white acrylic dimensional signage',
+    image: '/assets/projects/glowsign-1-anup-synthetic.jpg',
+    imageAlt: 'Illuminated Dollar Man Bigboss glowsign board at Anup Synthetic, Gorakhpur',
+    gallery: [
+      '/assets/projects/glowsign-1-anup-synthetic.jpg',
+      '/assets/projects/glowsign-2-shivendra-vastralaya.jpg',
+      '/assets/projects/glowsign-3-aadi-fashion.jpg',
+      '/assets/projects/glowsign-4-ambey-dresses.jpg',
+    ],
     summary:
       'Custom dark-matte ACP facade cladding paired with precision laser-cut 3D acrylic storefront lettering, backlit round logo box, and dimensional interior wall lettering.',
     challenge:
@@ -349,8 +380,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     region: 'Lucknow & Uttar Pradesh',
     scaleMetric: '1,500 sq. ft./day In-Shop Output',
     featured: false,
-    image: MEDIA_SLOTS.inshopBranding,
-    imageAlt: 'Commercial chilled visi-coolers and retail interior walls wrapped in clean blue dairy branding',
+    image: '/assets/projects/inshop-1-partawal.jpg',
+    imageAlt: 'In-shop counter and retail branding execution at Partawal Bazar',
+    gallery: [
+      '/assets/projects/inshop-1-partawal.jpg',
+      '/assets/projects/inshop-2-nagarauli.jpg',
+      '/assets/projects/inshop-3-partawal-counter.jpg',
+      '/assets/projects/inshop-4-nagarauli-aisle.jpg',
+      '/assets/projects/inshop-5-partawal-interior.jpg',
+    ],
     summary:
       'Turnkey retail identity rollout combining general-store dealer boards with high-durability laminated vinyl wrapping for hundreds of deep freezers and chilled visi-coolers.',
     challenge:
@@ -415,8 +453,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     region: 'Lucknow & Regional Hubs',
     scaleMetric: 'Rapid Multi-Site Street Execution',
     featured: false,
-    image: MEDIA_SLOTS.acpNight,
-    imageAlt: 'Illuminated retail storefront graphics and precision street-level brand signage at dusk',
+    image: '/assets/projects/shop-branding-1-ashish-cool-corner.jpg',
+    imageAlt: 'Shop branding and retail kiosk execution at Ashish Cool Corner',
+    gallery: [
+      '/assets/projects/shop-branding-1-ashish-cool-corner.jpg',
+      '/assets/projects/shop-branding-2-maggi-tea-point.jpg',
+      '/assets/projects/shop-branding-3-kiosk-counter.jpg',
+    ],
     summary:
       'End-to-end fabrication and weather-resistant exterior wrapping for high-footfall retail kiosks, counters, and point-of-sale display units.',
     challenge:
@@ -428,6 +471,89 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     materials: ['Laminated Vinyl & Sunpack', 'MS Counter Framing', 'Clip-On Trancelite Panels'],
     relatedServiceId: 'retail-inshop',
+  },
+  {
+    id: 'wall-danglers-posm',
+    title: 'Wall Danglers & Die-Cut Hanging POSM',
+    client: 'UltraTech Cement, Dabur, Ananda & JK Cement',
+    category: 'Store & Cooler Branding',
+    region: 'PAN India Retail & Dealer Network',
+    scaleMetric: 'Custom Die-Cut & Double-Sided Print',
+    featured: false,
+    image: '/assets/projects/dangler-1-ultratech.jpg',
+    imageAlt: 'UltraTech Cement Weather Plus hanging wall dangler POSM',
+    gallery: [
+      '/assets/projects/dangler-1-ultratech.jpg',
+      '/assets/projects/dangler-2-ananda.jpg',
+      '/assets/projects/dangler-3-dabur-glucose.jpg',
+      '/assets/projects/dangler-4-dabur-pudinhara.jpg',
+      '/assets/projects/dangler-5-jk-wallmaxx.jpg',
+    ],
+    summary:
+      'High-impact die-cut wall danglers, ceiling hangers, and point-of-sale displays fabricated for leading FMCG and building-material brands including UltraTech Cement, Dabur Glucose-D, Dabur Pudin Hara, Ananda Dahi, and JK Cement WallMaxX.',
+    challenge:
+      'Produce lightweight, curl-resistant, colour-accurate hanging POSM in custom shapes that grab shopper attention at eye level.',
+    execution: [
+      'Custom CNC/die-cut shaping on rigid sunboard and PVC sheets',
+      'High-definition UV/eco-solvent double-sided printing',
+      'Eyelet & hanging-chain finishing ready for instant dealer deployment',
+    ],
+    materials: ['Rigid Sunboard / PVC', 'Die-Cut Laminated Print', 'Metal Eyelets & Hanging Cord'],
+    relatedServiceId: 'retail-inshop',
+  },
+  {
+    id: 'showroom-racks-display',
+    title: 'Showroom Racks & Illuminated Display Units',
+    client: 'Dollar Man Bigboss & Force NXT',
+    category: 'Store & Cooler Branding',
+    region: 'Lucknow & UP Wholesale Showrooms',
+    scaleMetric: 'Custom Powder-Coated & LED-Lit Racks',
+    featured: true,
+    image: '/assets/projects/rack-6-dollar-led-shelf.jpg',
+    imageAlt: 'Illuminated Dollar Man Bigboss showroom display rack with LED shelf lighting',
+    gallery: [
+      '/assets/projects/rack-1-force-nxt.jpg',
+      '/assets/projects/rack-2-force-nxt-side.jpg',
+      '/assets/projects/rack-3-dollar-bigboss.jpg',
+      '/assets/projects/rack-4-dollar-force-aisle.jpg',
+      '/assets/projects/rack-5-dollar-display.jpg',
+      '/assets/projects/rack-6-dollar-led-shelf.jpg',
+      '/assets/projects/rack-7-dollar-led-full.jpg',
+    ],
+    summary:
+      'End-to-end fabrication of heavy-duty metal and wooden showroom display racks with backlit brand headers, shelf-edge branding strips, and integrated LED shelf illumination for Dollar Man Bigboss and Force NXT.',
+    challenge:
+      'Engineer modular, high-load retail display units that showcase packaged apparel cleanly while maximizing brand visibility across large wholesale floors.',
+    execution: [
+      'In-house MS/MDF structural fabrication with matte powder-coated finish',
+      'Integrated LED strip lighting across every display tier',
+      'Full-height side-panel vinyl graphics and top backlit header fascia',
+    ],
+    materials: ['Powder-Coated MS & MDF', 'Integrated LED Strips', 'Laminated Vinyl & Acrylic'],
+    relatedServiceId: 'retail-inshop',
+  },
+  {
+    id: 'acp-boards-level-two',
+    title: 'ACP Boards & 3D LED Channel Lettering',
+    client: 'Level Two Car Detailing Studio',
+    category: 'ACP & LED Works',
+    region: 'Lucknow, Uttar Pradesh',
+    scaleMetric: 'Full Facade ACP Cladding & 3D LED',
+    featured: true,
+    image: '/assets/projects/acp-1-level-two.jpg',
+    imageAlt: 'Level Two Car Detailing Studio black matte ACP facade with illuminated 3D LED lettering',
+    gallery: ['/assets/projects/acp-1-level-two.jpg'],
+    summary:
+      'Architectural matte-black ACP exterior facade cladding paired with high-brightness 3D acrylic LED channel letters and illuminated service-list fascia for Level Two Car Detailing Studio.',
+    challenge:
+      'Deliver a sleek, weatherproof automotive-grade storefront facade with crisp night-time legibility.',
+    execution: [
+      'Precision-routed matte-black ACP paneling over MS subframe',
+      'CNC-cut 3D acrylic channel letters with waterproof Samsung/OSRAM-grade LEDs',
+      'On-site electrical routing and night-time illumination testing',
+    ],
+    materials: ['4mm Matte ACP', '3D Acrylic Channel Letters', 'Waterproof LED Modules'],
+    relatedServiceId: 'signs-acp-led',
   },
 ];
 
@@ -594,15 +720,7 @@ export const COMPANY_INFO = {
       phoneDisplay: '+91-7080494444',
       phoneHref: '+917080494444',
       whatsappHref: 'https://wa.me/917080494444?text=Hello%20Dania%20Advertising%2C%20I%20would%20like%20to%20discuss%20a%20signage%20or%20branding%20project.',
-      email: 'abdulla@daniaadvertising.com',
-    },
-    {
-      name: 'Mayank Verma',
-      role: 'Projects & Operations',
-      phoneDisplay: '+91-8299272283',
-      phoneHref: '+918299272283',
-      whatsappHref: 'https://wa.me/918299272283?text=Hello%20Dania%20Advertising%2C%20I%20would%20like%20to%20discuss%20a%20signage%20or%20branding%20project.',
-      email: 'contact@daniaadvertising.com',
+      email: 'Daniaadvertising@gmail.com',
     },
   ],
 };

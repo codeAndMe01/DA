@@ -9,10 +9,10 @@ interface BrandLogoProps {
  */
 export function BrandLogo({ inverted = false, className = '' }: BrandLogoProps) {
   return (
-    <span className={`inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 ${className}`}>
+    <span className={`inline-flex items-center gap-3 whitespace-nowrap shrink-0 ${className}`}>
       <svg
-        width="36"
-        height="28"
+        width="46"
+        height="36"
         viewBox="0 0 72 56"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
@@ -40,8 +40,8 @@ export function BrandLogo({ inverted = false, className = '' }: BrandLogoProps) 
         />
       </svg>
       <span
-        className={`font-display text-lg font-bold tracking-tight whitespace-nowrap shrink-0 ${
-          inverted ? 'text-white' : 'text-[#0A0E14]'
+        className={`font-display text-xl font-bold tracking-tight whitespace-nowrap shrink-0 sm:text-[1.35rem] ${
+          inverted ? 'text-white' : 'text-[#0B111A]'
         }`}
       >
         Dania Advertising
