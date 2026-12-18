@@ -127,7 +127,7 @@ export function ServicesSection({ onSelectServiceForQuote }: ServicesSectionProp
                         src={displayedImage}
                         alt={displayedAlt}
                         fallbackTitle={activeService.title}
-                        className="h-full w-full object-cover transition-opacity duration-200"
+                        className="h-full w-full object-contain transition-opacity duration-200"
                       />
                     )}
                   </motion.div>
