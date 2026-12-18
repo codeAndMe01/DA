@@ -34,7 +34,7 @@ export interface LeadershipProfile {
  * Central media registry using verified local workspace assets.
  */
 export const MEDIA_SLOTS: MediaRegistry = {
-  heroVideo: null,
+  heroVideo: '/assets/aistudio/WhatsApp_Video_2026-12-08_at_7.59.11_PM_ee222c38.mp4',
   productionVideo: '/assets/aistudio/WhatsApp_Video_2026-12-08_at_7.59.11_PM_ee222c38.mp4',
   founderPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.52.16_PM_ee0680d8.jpeg',
   ceoPhoto: '/assets/aistudio/WhatsApp_Image_2026-12-08_at_7.55.37_PM_db6c539d.jpeg',
