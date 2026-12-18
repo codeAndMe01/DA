@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useInView, useScroll, useSpring, AnimatePresence } from 'motion/react';
-import { ArrowUp, MessageSquare, Sparkles, X } from 'lucide-react';
+import { ArrowUp, MessageSquare, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
 /**
  * Sleek top-of-viewport reading/scroll progress bar.
@@ -237,8 +238,8 @@ export function WelcomePopup() {
               <X className="h-4 w-4" />
             </button>
 
-            <div className="mx-auto mb-4 inline-flex h-12 w-12 items-center justify-center rounded-full bg-[#009FE3]/15 text-[#009FE3] ring-1 ring-[#009FE3]/30">
-              <Sparkles className="h-6 w-6" aria-hidden="true" />
+            <div className="mx-auto mb-4 flex justify-center">
+              <BrandLogo inverted />
             </div>
 
             <p className="text-xs font-semibold tracking-widest text-[#009FE3] uppercase">

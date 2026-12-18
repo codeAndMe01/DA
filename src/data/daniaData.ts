@@ -346,11 +346,11 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'chocolate-room-acp',
-    title: 'Bespoke ACP Facade & 3D Acrylic Interior Signage',
-    client: 'The Chocolate Room',
+    title: 'Illuminated Glowsign & Backlit Dealer Boards',
+    client: 'Dollar Industries Ltd. (Bigboss & Lehar)',
     category: 'ACP & LED Works',
-    region: 'Lucknow, Uttar Pradesh',
-    scaleMetric: 'Full Exterior & Interior Turnkey',
+    region: 'Gorakhpur & Regional Markets, UP',
+    scaleMetric: 'High-Visibility Day & Night Glowsign',
     featured: false,
     image: '/assets/projects/glowsign-1-anup-synthetic.jpg',
     imageAlt: 'Illuminated Dollar Man Bigboss glowsign board at Anup Synthetic, Gorakhpur',
@@ -361,7 +361,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       '/assets/projects/glowsign-4-ambey-dresses.jpg',
     ],
     summary:
-      'Custom dark-matte ACP facade cladding paired with precision laser-cut 3D acrylic storefront lettering, backlit round logo box, and dimensional interior wall lettering.',
+      'Backlit glowsign dealer boards fabricated and installed for Dollar Industries at Anup Synthetic and Shivendra Vastralaya (Gorakhpur), Aadi Fashion Garments, and Ambey Dresses & General Store.',
     challenge:
       'Achieve seamless architectural panel joints and crisp 3D lettering illumination that preserves flagship hospitality aesthetics both in direct daylight and at night.',
     execution: [
@@ -374,10 +374,10 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     id: 'gyan-dairy-branding',
-    title: 'Dealer Network Signage & Visi-Cooler Fleet Wrapping',
-    client: 'C.P. Milk & Food Pvt. Ltd. (Gyan & Gyandhara)',
+    title: 'In-Shop Counter & Interior Retail Branding',
+    client: 'Dollar Industries Ltd. (Bigboss)',
     category: 'Store & Cooler Branding',
-    region: 'Lucknow & Uttar Pradesh',
+    region: 'Partawal Bazar & Nagarauli, UP',
     scaleMetric: '1,500 sq. ft./day In-Shop Output',
     featured: false,
     image: '/assets/projects/inshop-1-partawal.jpg',
@@ -390,7 +390,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       '/assets/projects/inshop-5-partawal-interior.jpg',
     ],
     summary:
-      'Turnkey retail identity rollout combining general-store dealer boards with high-durability laminated vinyl wrapping for hundreds of deep freezers and chilled visi-coolers.',
+      'Full-length in-shop counter wraps and interior aisle branding for Dollar Man Bigboss across garment showrooms in Partawal Bazar and Nagarauli.',
     challenge:
       'Cold-chain refrigeration units face constant condensation, handling abrasion, and moisture—requiring bubble-free precision application and heavy-duty protective lamination.',
     execution: [
