@@ -157,12 +157,26 @@ export function SectorsAndProjects({ onRequestSimilarProject }: SectorsAndProjec
                         isWide ? 'aspect-[16/9]' : 'aspect-[4/3]'
                       }`}
                     >
-                      <SafeImage
-                        src={project.image}
-                        alt={project.imageAlt}
-                        fallbackTitle={project.title}
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                      />
+                      {project.video ? (
+                        <video
+                          autoPlay
+                          loop
+                          muted
+                          playsInline
+                          preload="metadata"
+                          poster={project.image}
+                          className="h-full w-full object-contain"
+                        >
+                          <source src={project.video} type="video/mp4" />
+                        </video>
+                      ) : (
+                        <SafeImage
+                          src={project.image}
+                          alt={project.imageAlt}
+                          fallbackTitle={project.title}
+                          className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        />
+                      )}
                       {project.gallery && project.gallery.length > 1 && (
                         <span className="absolute right-3 bottom-3 rounded-full bg-[#0B111A]/85 px-2.5 py-1 text-[11px] font-semibold text-white backdrop-blur-sm ring-1 ring-white/15">
                           +{project.gallery.length} Photos
@@ -223,14 +237,26 @@ export function SectorsAndProjects({ onRequestSimilarProject }: SectorsAndProjec
             onClick={(e) => e.stopPropagation()}
           >
             <div className="relative aspect-[16/10] w-full bg-[#0B111A]">
-              <SafeImage
-                src={
-                  activeCaseStudy.gallery?.[activePhotoIndex] ?? activeCaseStudy.image
-                }
-                alt={activeCaseStudy.imageAlt}
-                fallbackTitle={activeCaseStudy.title}
-                className="h-full w-full object-contain"
-              />
+              {activeCaseStudy.video ? (
+                <video
+                  src={activeCaseStudy.video}
+                  poster={activeCaseStudy.image}
+                  controls
+                  autoPlay
+                  loop
+                  playsInline
+                  className="h-full w-full object-contain"
+                />
+              ) : (
+                <SafeImage
+                  src={
+                    activeCaseStudy.gallery?.[activePhotoIndex] ?? activeCaseStudy.image
+                  }
+                  alt={activeCaseStudy.imageAlt}
+                  fallbackTitle={activeCaseStudy.title}
+                  className="h-full w-full object-contain"
+                />
+              )}
               <button
                 type="button"
                 onClick={() => setActiveCaseStudy(null)}

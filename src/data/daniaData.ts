@@ -107,6 +107,7 @@ export interface ServicePillar {
   image: string;
   imageAlt: string;
   gallery?: string[];
+  video?: string;
   supportsDayNight?: boolean;
 }
 
@@ -308,6 +309,7 @@ export interface CaseStudy {
   image: string;
   imageAlt: string;
   gallery?: string[];
+  video?: string;
   summary: string;
   challenge: string;
   execution: string[];
@@ -554,6 +556,29 @@ export const CASE_STUDIES: CaseStudy[] = [
     ],
     materials: ['4mm Matte ACP', '3D Acrylic Channel Letters', 'Waterproof LED Modules'],
     relatedServiceId: 'signs-acp-led',
+  },
+  {
+    id: 'eco-solvent-printing',
+    title: 'Eco-Solvent Printing & High-Resolution Vinyl Production',
+    client: 'In-House Production Floor (Roland SP 540i Versa)',
+    category: 'OOH & Wallwraps',
+    region: 'Lucknow Printing Facility, UP',
+    scaleMetric: '4-Colour Fine Quality · 65 sq. ft./hr',
+    featured: true,
+    image: MEDIA_SLOTS.facilityPrinter,
+    imageAlt: 'Roland SP 540i Versa eco-solvent printer producing high-resolution vinyl prints',
+    video: '/assets/projects/eco-solvent-printing.mp4',
+    summary:
+      'Live eco-solvent digital printing on our in-house Roland SP 540i (Versa) 4-colour printer—delivering razor-sharp, weather-resistant vinyl, backlite film, and sticker graphics for retail and OOH campaigns.',
+    challenge:
+      'Produce photographic-grade colour accuracy and durable outdoor/indoor vinyl prints with zero banding for close-range retail and showroom branding.',
+    execution: [
+      '4-colour eco-solvent printing on 50-inch media (SAV, PAV, Backlite Film)',
+      'Protective cold/gloss lamination via Empire Machinery Corporation unit',
+      'Direct quality inspection on the Lucknow production floor before dispatch',
+    ],
+    materials: ['Self-Adhesive Vinyl (SAV)', 'Eco-Solvent Inks', 'Cold Gloss Lamination'],
+    relatedServiceId: 'large-format-print',
   },
 ];
 
